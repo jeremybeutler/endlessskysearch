@@ -1,37 +1,47 @@
-# Endless Sky Ship Search Engine
+# Endless Sky Ship Search
 
-## IT&C 350 Database Design Project - Winter 2024  
-**Authors:**  
-- Facundo Fernandez  
-- Ethan Richmond  
-- Jeremy Beutler  
+**A relational database and web app for exploring and customizing ship data from the
+open-source game *Endless Sky*.** Users search ships by attributes, weapons and default
+outfits, and create or modify their own custom ships, while the base-game data stays
+protected from edits.
 
-## Project Overview  
-The Endless Sky Ship Search Engine is a web application that allows users to query, modify, and add ship, outfit, and attribute information from the game *Endless Sky*. Users can create custom ships while maintaining the integrity of base-game ships.
+`PostgreSQL` · `SQL` · `Python` · `Flask` · `Jinja` · `HTML/CSS`
 
-## Features  
-- Query ships, attributes, weapon stats, and default outfits  
-- Create and modify custom ships  
-- Base-game ships remain unmodifiable  
-- Simple, intuitive UI for easy interaction  
+Team project (IT&C 350, Database Design) with Facundo Fernandez and Ethan Richmond.
 
-## Tech Stack  
-- **Database:** PostgreSQL 14.15 (Ubuntu 20.04)  
-- **Backend:** TBD  
-- **Frontend:** TBD  
+---
 
-## Database Setup  
-To clone and initialize the database:  
+## What this project demonstrates
+
+- **Data modeling:** a normalized PostgreSQL schema for ships, outfits and their many
+  attributes, with constraints that enforce business rules such as read-only base-game ships.
+- **Data ingestion:** a Python converter that turns the game's own data files into SQL inserts.
+- **Querying:** views and aggregate queries that assemble a complete ship profile from many tables.
+- **Full CRUD web app:** search, view, create and update flows built on Flask and SQL.
+
+My contributions focused on the web app's create, update, search and view features and
+the SQL init and insert scripts.
+
+## Project layout
+
+```
+data/scripts/   init.sql (schema), insert.sql, view.sql, delete.sql, txt_to_sql-insert.py
+web/            Flask app (main.py), templates, static CSS
+```
+
+## Run it locally
+
+Requires PostgreSQL 14+ and Python 3.
 
 ```sh
-git clone https://github.com/jeremybeutler/endlessskysearch.git
-cd endlessskysearch/data/scripts
+cd data/scripts
 sudo -u postgres psql -f init.sql
-```
-To run queries or modify the database:
+sudo -u postgres psql -f insert.sql
 
+cd ../../web
+cp .env.example .env          # fill in your database connection
+pip install -r requirements.txt
+python main.py
 ```
-sudo -u postgres psql script.sh
 
-```
-# A simple guide to the basic commands can be found in endlessskysearch/data/psql_help.txt (https://github.com/jeremybeutler/endlessskysearch.git) 
+A quick reference for common `psql` commands is in [data/psql_help.txt](data/psql_help.txt).
